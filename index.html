@@ -153,7 +153,7 @@
       gap: 16px;
     }
 
-    .clock {
+    .date-tag {
       font-family: var(--mono);
       font-size: 12px;
       letter-spacing: 0.08em;
@@ -228,37 +228,91 @@
       background: var(--line-strong);
     }
 
-    h1 {
+    h1.hero-clock {
       margin: 0;
       font-family: var(--serif);
       font-weight: 500;
-      font-size: clamp(3.6rem, 8.8vw, 6.4rem);
-      line-height: 0.94;
+      font-size: clamp(4rem, 10.6vw, 7.2rem);
+      line-height: 0.92;
       letter-spacing: -0.025em;
       color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.04em;
     }
 
-    h1 .dot {
+    h1.hero-clock .sep {
+      color: var(--ink-3);
+      font-weight: 400;
+      transform: translateY(-0.06em);
+      transition: opacity 0.35s var(--ease);
+    }
+
+    h1.hero-clock .sec {
+      font-family: var(--mono);
+      font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+      font-weight: 400;
+      letter-spacing: 0.06em;
       color: var(--accent);
-      font-style: italic;
+      margin-left: 0.22em;
+      opacity: 0.9;
     }
 
-    .lead {
-      margin: 26px 0 0;
-      max-width: 520px;
-      font-size: clamp(15px, 1.4vw, 17px);
-      line-height: 1.75;
+    .quote-box {
+      margin: 28px 0 0;
+      max-width: 560px;
+      cursor: pointer;
+      transition: opacity 0.32s var(--ease);
+    }
+
+    .quote-box.is-switching {
+      opacity: 0;
+    }
+
+    .quote-text {
+      margin: 0;
+      font-size: clamp(15.5px, 1.45vw, 18px);
+      line-height: 1.8;
       font-weight: 300;
       color: var(--ink-2);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
     }
 
-    .lead-en {
-      display: block;
-      margin-top: 6px;
-      font-size: 13.5px;
+    .quote-meta {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
       color: var(--ink-3);
-      letter-spacing: 0.03em;
+      letter-spacing: 0.05em;
+      transition: color 0.25s var(--ease);
+    }
+
+    .quote-box:hover .quote-meta {
+      color: var(--ink-2);
+    }
+
+    .quote-meta::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+
+    .quote-next {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      color: var(--accent);
+      transition: opacity 0.25s var(--ease);
+    }
+
+    .quote-box:hover .quote-next {
+      opacity: 0.85;
     }
 
     .hero-side {
@@ -545,7 +599,7 @@
     }
 
     /* Footer */
-    footer {
+    .shell > footer {
       margin-top: auto;
       padding-top: clamp(42px, 7vh, 72px);
     }
@@ -637,7 +691,7 @@
     }
 
     @media (max-width: 480px) {
-      .clock {
+      .date-tag {
         display: none;
       }
       .spec-list {
@@ -657,7 +711,7 @@
         <span>nfalt.top</span>
       </a>
       <div class="header-meta">
-        <span class="clock" id="clock" aria-label="北京时间">UTC+8 --:--:--</span>
+        <span class="date-tag" id="dateTag" aria-label="当前日期">----.--.--</span>
         <button class="theme-btn" id="themeToggle" type="button" aria-label="切换明暗主题">
           <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -671,19 +725,24 @@
     <main>
       <section class="hero reveal d1">
         <div>
-          <p class="eyebrow">Personal Index · Est. 2026</p>
-          <h1>nfalt<span class="dot">.</span></h1>
-          <p class="lead">
-            记录思考、折腾与偶尔的灵光。
-            <span class="lead-en">Notes, quiet software &amp; interactive experiments on the web.</span>
-          </p>
+          <p class="eyebrow">nfalt · Personal Index</p>
+          <h1 class="hero-clock" id="heroClock" aria-label="当前时间">
+            <span id="clockH">--</span><span class="sep">:</span><span id="clockM">--</span><span class="sec" id="clockS">--</span>
+          </h1>
+          <blockquote class="quote-box" id="quoteBox" title="点击换一句（或按 Q 键）">
+            <p class="quote-text" id="quoteText"></p>
+            <div class="quote-meta">
+              <span id="quoteAuthor"></span>
+              <span class="quote-next">↻ 换一句</span>
+            </div>
+          </blockquote>
         </div>
         <div class="hero-side">
           <div class="status-line">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>ONLINE · 2026</span>
+            <span id="greeting">ONLINE · 2026</span>
           </div>
-          <div>UTC+8 · CLOUDFLARE EDGE</div>
+          <div id="heroSubDate">UTC+8 · NFALT.TOP</div>
         </div>
       </section>
 
@@ -783,12 +842,14 @@
         <div class="shortcuts" aria-label="快捷键提示">
           <span><kbd>B</kbd> 博客</span>
           <span><kbd>G</kbd> 追鲸航线</span>
+          <span><kbd>Q</kbd> 换一句</span>
           <span><kbd>T</kbd> 切换明暗</span>
         </div>
       </div>
     </footer>
   </div>
 
+  <script src="./quotes.js"></script>
   <script>
     (() => {
       const root = document.documentElement;
@@ -819,20 +880,75 @@
       }
       btn.addEventListener('click', toggleTheme);
 
-      // Live UTC+8 clock
-      const clockEl = document.getElementById('clock');
-      const fmt = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Shanghai',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      });
+      // Monumental live clock (local time)
+      const hEl = document.getElementById('clockH');
+      const mEl = document.getElementById('clockM');
+      const sEl = document.getElementById('clockS');
+      const dateTagEl = document.getElementById('dateTag');
+      const heroSubDateEl = document.getElementById('heroSubDate');
+      const greetingEl = document.getElementById('greeting');
+      const weeks = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      const pad = n => String(n).padStart(2, '0');
+
       function tick() {
-        clockEl.textContent = 'UTC+8 ' + fmt.format(new Date());
+        const now = new Date();
+        const h = now.getHours();
+        hEl.textContent = pad(h);
+        mEl.textContent = pad(now.getMinutes());
+        sEl.textContent = pad(now.getSeconds());
+
+        const y = now.getFullYear();
+        const mo = pad(now.getMonth() + 1);
+        const d = pad(now.getDate());
+        const wk = weeks[now.getDay()];
+        dateTagEl.textContent = `${y}.${mo}.${d} · ${wk}`;
+        heroSubDateEl.textContent = `${y}.${mo}.${d} · ${wk}`;
+
+        const greet = h < 6 ? 'LATE NIGHT'
+          : h < 12 ? 'GOOD MORNING'
+          : h < 18 ? 'GOOD AFTERNOON'
+          : 'GOOD EVENING';
+        greetingEl.textContent = greet;
       }
       tick();
       setInterval(tick, 1000);
+
+      // Random quote from quotes.js (never repeats the current one on switch)
+      const quotes = Array.isArray(window.NFALT_QUOTES) && window.NFALT_QUOTES.length
+        ? window.NFALT_QUOTES
+        : [{ text: '行到水穷处，坐看云起时。', author: '王维 ·《终南别业》' }];
+      const quoteBox = document.getElementById('quoteBox');
+      const quoteText = document.getElementById('quoteText');
+      const quoteAuthor = document.getElementById('quoteAuthor');
+      let currentIdx = -1;
+
+      function pickIndex() {
+        if (quotes.length === 1) return 0;
+        let idx;
+        do { idx = Math.floor(Math.random() * quotes.length); } while (idx === currentIdx);
+        return idx;
+      }
+
+      function renderQuote(animate) {
+        const idx = pickIndex();
+        currentIdx = idx;
+        const apply = () => {
+          quoteText.textContent = quotes[idx].text;
+          quoteAuthor.textContent = quotes[idx].author;
+        };
+        if (!animate) {
+          apply();
+          return;
+        }
+        quoteBox.classList.add('is-switching');
+        setTimeout(() => {
+          apply();
+          quoteBox.classList.remove('is-switching');
+        }, 220);
+      }
+
+      renderQuote(false);
+      quoteBox.addEventListener('click', () => renderQuote(true));
 
       // Subtle card pointer sheen
       document.querySelectorAll('a.card').forEach(card => {
@@ -848,6 +964,7 @@
         if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea')) return;
         const k = e.key.toLowerCase();
         if (k === 't') toggleTheme();
+        else if (k === 'q') renderQuote(true);
         else if (k === 'b') window.location.href = document.getElementById('linkBlog').href;
         else if (k === 'g') window.location.href = document.getElementById('linkGame').href;
       });
