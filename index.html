@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>nfalt — 个人主页</title>
+  <meta name="description" content="nfalt 的个人主页：博客、3D 飞行小游戏《追鲸航线 · SKYTIDE》与开源项目。">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <style>
+    :root {
+      --bg: #08090c;
+      --bg-elev: rgba(255, 255, 255, 0.024);
+      --bg-elev-hover: rgba(255, 255, 255, 0.045);
+      --ink: #f3f2ee;
+      --ink-2: rgba(243, 242, 238, 0.62);
+      --ink-3: rgba(243, 242, 238, 0.36);
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(255, 255, 255, 0.2);
+      --accent: #e8c97f;
+      --accent-soft: rgba(232, 201, 127, 0.14);
+      --glow: rgba(255, 255, 255, 0.06);
+      --game-tint-a: rgba(14, 62, 86, 0.42);
+      --game-tint-b: rgba(232, 201, 127, 0.12);
+      --pill-bg: rgba(255, 255, 255, 0.055);
+      --status-dot: #58d69a;
+      --serif: "Cormorant Garamond", "Songti SC", "STSong", Georgia, serif;
+      --sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius: 20px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f5f1;
+      --bg-elev: rgba(18, 20, 26, 0.022);
+      --bg-elev-hover: rgba(18, 20, 26, 0.048);
+      --ink: #12141a;
+      --ink-2: rgba(18, 20, 26, 0.64);
+      --ink-3: rgba(18, 20, 26, 0.42);
+      --line: rgba(18, 20, 26, 0.095);
+      --line-strong: rgba(18, 20, 26, 0.24);
+      --accent: #9c7424;
+      --accent-soft: rgba(156, 116, 36, 0.1);
+      --glow: rgba(18, 20, 26, 0.045);
+      --game-tint-a: rgba(18, 86, 116, 0.12);
+      --game-tint-b: rgba(186, 140, 44, 0.12);
+      --pill-bg: rgba(18, 20, 26, 0.05);
+      --status-dot: #1a9c60;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.45s var(--ease), color 0.45s var(--ease);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Architectural subtle grain + ambient zenith light */
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .atmosphere::before {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto -10%;
+      height: 70vh;
+      background: radial-gradient(
+        60% 55% at 50% 0%,
+        var(--glow) 0%,
+        transparent 75%
+      );
+      opacity: 0.9;
+    }
+
+    .atmosphere::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: clamp(22px, 4vw, 44px) clamp(20px, 5vw, 44px) clamp(28px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Top bar */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .clock {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink-2);
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+      background: var(--bg-elev-hover);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.96);
+    }
+
+    .theme-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(52px, 9.5vh, 108px) 0 clamp(44px, 7vh, 72px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 24px 40px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin: 0 0 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(3.6rem, 8.8vw, 6.4rem);
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    h1 .dot {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .lead {
+      margin: 26px 0 0;
+      max-width: 520px;
+      font-size: clamp(15px, 1.4vw, 17px);
+      line-height: 1.75;
+      font-weight: 300;
+      color: var(--ink-2);
+      letter-spacing: 0.02em;
+    }
+
+    .lead-en {
+      display: block;
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--ink-3);
+      letter-spacing: 0.03em;
+    }
+
+    .hero-side {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.9;
+      color: var(--ink-3);
+      letter-spacing: 0.08em;
+      padding-bottom: 6px;
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-2);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--status-dot);
+      box-shadow: 0 0 10px var(--status-dot);
+    }
+
+    /* Bento architectural grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 212px;
+      padding: clamp(22px, 2.8vw, 30px);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: inherit;
+      text-decoration: none;
+      overflow: hidden;
+      isolation: isolate;
+      transition:
+        transform 0.45s var(--ease),
+        border-color 0.4s var(--ease),
+        background-color 0.4s var(--ease);
+    }
+
+    /* Subtle cursor sheen */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        var(--glow),
+        transparent 68%
+      );
+      transition: opacity 0.45s var(--ease);
+    }
+
+    a.card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      background: var(--bg-elev-hover);
+    }
+
+    a.card:hover::before {
+      opacity: 1;
+    }
+
+    a.card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .index-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--ink-2);
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease);
+    }
+
+    .arrow svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    a.card:hover .arrow {
+      transform: translate(2px, -2px);
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .card-body {
+      margin-top: 34px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: clamp(22px, 2.3vw, 27px);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .card-host {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
+    }
+
+    .card p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      font-weight: 300;
+      max-width: 44ch;
+    }
+
+    .card-foot {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+
+    .pill-gold {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+
+    /* Special atmospheric card for SKYTIDE */
+    .card-game {
+      background:
+        radial-gradient(120% 90% at 92% 8%, var(--game-tint-b), transparent 55%),
+        radial-gradient(110% 100% at 8% 100%, var(--game-tint-a), transparent 62%),
+        var(--bg-elev);
+    }
+
+    .card-game:hover {
+      border-color: color-mix(in srgb, var(--accent) 44%, var(--line-strong));
+    }
+
+    .glider-mark {
+      position: absolute;
+      right: 22px;
+      bottom: 18px;
+      width: 92px;
+      height: 54px;
+      color: var(--accent);
+      opacity: 0.16;
+      pointer-events: none;
+      transition: transform 0.6s var(--ease), opacity 0.45s var(--ease);
+    }
+
+    .card-game:hover .glider-mark {
+      opacity: 0.34;
+      transform: translate(4px, -5px) rotate(-2deg);
+    }
+
+    .play-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .play-cta span {
+      transition: transform 0.35s var(--ease);
+    }
+
+    .card-game:hover .play-cta span {
+      transform: translateX(4px);
+    }
+
+    /* Colophon spec card */
+    .card-spec {
+      min-height: 172px;
+    }
+
+    .spec-list {
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+    }
+
+    .spec-item {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .spec-k {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+    }
+
+    .spec-v {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      letter-spacing: 0.01em;
+    }
+
+    /* Compact GitHub card */
+    .card-compact {
+      min-height: 172px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      padding-top: clamp(42px, 7vh, 72px);
+    }
+
+    .footer-inner {
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+    }
+
+    .shortcuts {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .shortcuts span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    kbd {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink-2);
+    }
+
+    /* Staggered entrance */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: rise 0.85s var(--ease) forwards;
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.13s; }
+    .d3 { animation-delay: 0.21s; }
+    .d4 { animation-delay: 0.29s; }
+    .d5 { animation-delay: 0.37s; }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .hero-side {
+        text-align: left;
+      }
+      .span-7, .span-5 {
+        grid-column: span 12;
+      }
+      .card {
+        min-height: 184px;
+      }
+      .shortcuts {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .clock {
+        display: none;
+      }
+      .spec-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="reveal">
+      <a class="brand" href="./" aria-label="nfalt 首页">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>nfalt.top</span>
+      </a>
+      <div class="header-meta">
+        <span class="clock" id="clock" aria-label="北京时间">UTC+8 --:--:--</span>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="切换明暗主题">
+          <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <span id="themeLabel">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero reveal d1">
+        <div>
+          <p class="eyebrow">Personal Index · Est. 2026</p>
+          <h1>nfalt<span class="dot">.</span></h1>
+          <p class="lead">
+            记录思考、折腾与偶尔的灵光。
+            <span class="lead-en">Notes, quiet software &amp; interactive experiments on the web.</span>
+          </p>
+        </div>
+        <div class="hero-side">
+          <div class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>ONLINE · 2026</span>
+          </div>
+          <div>UTC+8 · CLOUDFLARE EDGE</div>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="站点入口">
+        <!-- 01 Blog -->
+        <a class="card span-7 reveal d2" href="https://blog.nfalt.top" id="linkBlog">
+          <div class="card-top">
+            <span class="index-tag">01 / Journal</span>
+            <span class="arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2>博客</h2>
+              <span class="card-host">blog.nfalt.top</span>
+            </div>
+            <p>文字归档、技术折腾与日常随笔。用 Markdown 慢慢填满的一块自留地。</p>
+          </div>
+          <div class="card-foot">
+            <span class="pill">Hexo · ShokaX</span>
+            <span>阅读文章</span>
+          </div>
+        </a>
+
+        <!-- 02 SKYTIDE Game -->
+        <a class="card card-game span-5 reveal d3" href="./skytide/" id="linkGame">
+          <div class="card-top">
+            <span class="index-tag">02 / Playground</span>
+            <span class="pill pill-gold">3D WebGL</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2>追鲸航线</h2>
+              <span class="card-host">SKYTIDE</span>
+            </div>
+            <p>穿过十二道光环，找回云鲸的歌声。浏览器直接开飞，支持键盘与触屏操控。</p>
+          </div>
+          <div class="card-foot">
+            <span class="play-cta">立即起飞 <span>→</span></span>
+            <span>/skytide</span>
+          </div>
+          <svg class="glider-mark" viewBox="0 0 70 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 7Q21 6 35 25Q49 6 68 7L48 22Q41 25 35 35Q29 25 22 22Z"/>
+            <path d="M12 7l13 9M58 7l-13 9M35 2l3 6-3 6-3-6Z"/>
+          </svg>
+        </a>
+
+        <!-- 03 GitHub -->
+        <a class="card card-compact span-5 reveal d4" href="https://github.com/NfalT8" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <span class="index-tag">03 / Code</span>
+            <span class="arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2>GitHub</h2>
+              <span class="card-host">@NfalT8</span>
+            </div>
+            <p>开源项目、站点源码与日常实验代码。</p>
+          </div>
+        </a>
+
+        <!-- 04 Colophon -->
+        <div class="card card-spec span-7 reveal d5">
+          <div class="card-top">
+            <span class="index-tag">04 / Colophon</span>
+            <span class="index-tag">nfalt.top</span>
+          </div>
+          <ul class="spec-list">
+            <li class="spec-item">
+              <span class="spec-k">Blog</span>
+              <span class="spec-v">Hexo · ShokaX · Cloudflare</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-k">Interactive</span>
+              <span class="spec-v">Three.js · WebGL · WebAudio</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-k">Architecture</span>
+              <span class="spec-v">Zero-framework static edge</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-k">Design</span>
+              <span class="spec-v">Obsidian &amp; Alabaster</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="reveal d5">
+      <div class="footer-inner">
+        <span>© 2026 nfalt · All rights reserved.</span>
+        <div class="shortcuts" aria-label="快捷键提示">
+          <span><kbd>B</kbd> 博客</span>
+          <span><kbd>G</kbd> 追鲸航线</span>
+          <span><kbd>T</kbd> 切换明暗</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const label = document.getElementById('themeLabel');
+      const icon = document.getElementById('themeIcon');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+      const sunPath = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>';
+      const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+      function applyTheme(mode) {
+        root.setAttribute('data-theme', mode);
+        const isDark = mode === 'dark';
+        label.textContent = isDark ? 'Light' : 'Dark';
+        icon.innerHTML = isDark ? sunPath : moonPath;
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#08090c' : '#f6f5f1');
+      }
+
+      const saved = localStorage.getItem('nfalt-theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      applyTheme(saved || (prefersLight ? 'light' : 'dark'));
+
+      function toggleTheme() {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('nfalt-theme', next);
+        applyTheme(next);
+      }
+      btn.addEventListener('click', toggleTheme);
+
+      // Live UTC+8 clock
+      const clockEl = document.getElementById('clock');
+      const fmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Shanghai',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      function tick() {
+        clockEl.textContent = 'UTC+8 ' + fmt.format(new Date());
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // Subtle card pointer sheen
+      document.querySelectorAll('a.card').forEach(card => {
+        card.addEventListener('pointermove', e => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+
+      // Quiet keyboard navigation
+      window.addEventListener('keydown', e => {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea')) return;
+        const k = e.key.toLowerCase();
+        if (k === 't') toggleTheme();
+        else if (k === 'b') window.location.href = document.getElementById('linkBlog').href;
+        else if (k === 'g') window.location.href = document.getElementById('linkGame').href;
+      });
+    })();
+  </script>
+</body>
+</html>
