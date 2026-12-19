@@ -397,6 +397,7 @@
       outline-offset: 3px;
     }
 
+    .span-12 { grid-column: span 12; }
     .span-7 { grid-column: span 7; }
     .span-5 { grid-column: span 5; }
 
@@ -568,7 +569,7 @@
       padding: 0;
       list-style: none;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px 24px;
     }
 
@@ -679,8 +680,11 @@
       .hero-side {
         text-align: left;
       }
-      .span-7, .span-5 {
+      .span-12, .span-7, .span-5 {
         grid-column: span 12;
+      }
+      .spec-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .card {
         min-height: 184px;
@@ -791,10 +795,29 @@
           </svg>
         </a>
 
-        <!-- 03 GitHub -->
+        <!-- 03 Merge Game -->
+        <a class="card card-game span-7 reveal d4" href="./merge/" id="linkMerge">
+          <div class="card-top">
+            <span class="index-tag">03 / Playground</span>
+            <span class="pill pill-gold">Mini Game</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2>合成大抽象</h2>
+              <span class="card-host">MERGE</span>
+            </div>
+            <p>把两个一样的球合成更大的球，一路合到 Lv.11 获胜——还能传朋友的抽象照片当球面。</p>
+          </div>
+          <div class="card-foot">
+            <span class="play-cta">开始合成 <span>→</span></span>
+            <span>/merge</span>
+          </div>
+        </a>
+
+        <!-- 04 GitHub -->
         <a class="card card-compact span-5 reveal d4" href="https://github.com/NfalT8" target="_blank" rel="noopener noreferrer">
           <div class="card-top">
-            <span class="index-tag">03 / Code</span>
+            <span class="index-tag">04 / Code</span>
             <span class="arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
             </span>
@@ -808,10 +831,10 @@
           </div>
         </a>
 
-        <!-- 04 Colophon -->
-        <div class="card card-spec span-7 reveal d5">
+        <!-- 05 Colophon -->
+        <div class="card card-spec span-12 reveal d5">
           <div class="card-top">
-            <span class="index-tag">04 / Colophon</span>
+            <span class="index-tag">05 / Colophon</span>
             <span class="index-tag">nfalt.top</span>
           </div>
           <ul class="spec-list">
@@ -821,7 +844,7 @@
             </li>
             <li class="spec-item">
               <span class="spec-k">Interactive</span>
-              <span class="spec-v">Three.js · WebGL · WebAudio</span>
+              <span class="spec-v">Three.js · Canvas · WebAudio</span>
             </li>
             <li class="spec-item">
               <span class="spec-k">Architecture</span>
@@ -842,6 +865,7 @@
         <div class="shortcuts" aria-label="快捷键提示">
           <span><kbd>B</kbd> 博客</span>
           <span><kbd>G</kbd> 追鲸航线</span>
+          <span><kbd>M</kbd> 合成大抽象</span>
           <span><kbd>Q</kbd> 换一句</span>
           <span><kbd>T</kbd> 切换明暗</span>
         </div>
@@ -967,6 +991,7 @@
         else if (k === 'q') renderQuote(true);
         else if (k === 'b') window.location.href = document.getElementById('linkBlog').href;
         else if (k === 'g') window.location.href = document.getElementById('linkGame').href;
+        else if (k === 'm') window.location.href = document.getElementById('linkMerge').href;
       });
     })();
   </script>
