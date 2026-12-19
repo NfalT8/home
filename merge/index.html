@@ -57,7 +57,7 @@
 
     .app {
       height: 100dvh;
-      max-width: 1000px;
+      max-width: 980px;
       margin: 0 auto;
       padding: max(12px, env(safe-area-inset-top)) clamp(12px, 3vw, 24px) max(12px, env(safe-area-inset-bottom));
       display: grid;
@@ -131,39 +131,6 @@
       align-items: center;
       gap: 7px;
       flex-shrink: 0;
-    }
-
-    /* Segmented difficulty switch */
-    .diff-switch {
-      height: 36px;
-      padding: 3px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .diff-btn {
-      height: 28px;
-      padding: 0 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      color: var(--ink-3);
-      white-space: nowrap;
-      transition: background 0.2s, color 0.2s, transform 0.15s;
-    }
-
-    .diff-btn:hover { color: var(--ink-2); }
-    .diff-btn.active {
-      background: rgba(240, 202, 117, 0.2);
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .diff-btn.hard.active {
-      background: rgba(255, 107, 107, 0.22);
-      color: #ff9494;
     }
 
     .chip-btn {
@@ -241,20 +208,6 @@
       gap: 6px;
     }
 
-    .mode-badge {
-      font-size: 10px;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(240, 202, 117, 0.14);
-      color: var(--accent);
-      letter-spacing: 0.04em;
-    }
-
-    .mode-badge.hard {
-      background: rgba(255, 107, 107, 0.16);
-      color: #ff9494;
-    }
-
     .stat-value {
       margin-top: 6px;
       font-family: var(--mono);
@@ -266,6 +219,15 @@
     }
 
     .stat-value.gold { color: var(--accent); }
+    .stat-value.urgent {
+      color: var(--danger);
+      animation: pulseText 0.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseText {
+      from { opacity: 1; }
+      to { opacity: 0.52; }
+    }
 
     .next-preview {
       margin-top: 10px;
@@ -298,27 +260,27 @@
 
     .evo-list {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px 8px;
+      grid-template-columns: 1fr;
+      gap: 7px;
       margin-top: 10px;
     }
 
     .evo-item {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
+      gap: 8px;
+      font-size: 12px;
       color: var(--ink-2);
       min-width: 0;
-      opacity: 0.5;
+      opacity: 0.48;
       transition: opacity 0.25s;
     }
 
     .evo-item.unlocked { opacity: 1; color: var(--ink); }
 
     .evo-dot {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       flex-shrink: 0;
       display: grid;
@@ -342,25 +304,16 @@
       position: relative;
       height: 100%;
       max-height: 100%;
-      aspect-ratio: 420 / 610;
+      aspect-ratio: 356 / 585;
       max-width: 100%;
       border-radius: 22px;
       border: 1px solid var(--line-strong);
       background:
         linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(12, 16, 24, 0.72) 100%);
       box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.48),
+        0 24px 60px rgba(0, 0, 0, 0.5),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
       overflow: hidden;
-      transition: aspect-ratio 0.25s ease, border-color 0.25s ease;
-    }
-
-    .board-shell.hard-mode {
-      border-color: rgba(255, 130, 130, 0.36);
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.52),
-        0 0 0 1px rgba(255, 107, 107, 0.08),
-        inset 0 1px 0 rgba(255, 180, 180, 0.12);
     }
 
     #gameCanvas {
@@ -376,7 +329,7 @@
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding: 6px 10px;
       border-radius: 14px;
       border: 1px solid var(--line);
@@ -386,15 +339,20 @@
     .mobile-stat {
       display: flex;
       align-items: baseline;
-      gap: 6px;
+      gap: 5px;
       font-family: var(--mono);
       font-size: 13px;
+      font-variant-numeric: tabular-nums;
     }
 
     .mobile-stat small {
       color: var(--ink-3);
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
+      font-size: 10px;
+    }
+
+    .mobile-stat b.urgent {
+      color: var(--danger);
+      animation: pulseText 0.8s ease-in-out infinite alternate;
     }
 
     .mobile-next {
@@ -473,7 +431,7 @@
 
     .name-row {
       margin: 16px auto 0;
-      max-width: 280px;
+      max-width: 290px;
       display: flex;
       gap: 8px;
     }
@@ -491,9 +449,7 @@
       outline: none;
     }
 
-    .name-input:focus {
-      border-color: var(--accent);
-    }
+    .name-input:focus { border-color: var(--accent); }
 
     .modal-actions {
       margin-top: 22px;
@@ -518,6 +474,7 @@
       color: var(--accent-dark);
     }
     .btn-primary:hover { filter: brightness(1.07); }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; }
     .btn-secondary {
       border: 1px solid var(--line-strong);
       background: var(--card);
@@ -549,6 +506,11 @@
       font-size: 12.5px;
       color: var(--ink-2);
       line-height: 1.65;
+    }
+
+    .tip-note.online {
+      border-color: rgba(91, 224, 165, 0.26);
+      background: rgba(91, 224, 165, 0.07);
     }
 
     .tip-note code {
@@ -610,15 +572,6 @@
     .slot-btns button.del { color: #ff9c9c; }
 
     /* Leaderboard */
-    .rank-tabs {
-      display: inline-flex;
-      padding: 3px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.04);
-      margin-bottom: 14px;
-    }
-
     .rank-list {
       display: flex;
       flex-direction: column;
@@ -651,6 +604,10 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .rank-name .crown {
+      font-size: 12px;
+      margin-left: 4px;
     }
     .rank-name small {
       display: block;
@@ -692,9 +649,8 @@
       .side-panel { display: none; }
       .mobile-bar { display: flex; }
       .ribbon { display: none; }
-      .title-wrap { display: none; }
+      .title-wrap span { display: none; }
       .chip-btn .label-desktop { display: none; }
-      .diff-btn { padding: 0 9px; font-size: 12px; }
     }
   </style>
 </head>
@@ -705,15 +661,11 @@
         <a class="back-link" href="../" aria-label="返回 nfalt.top 主页">← 主页</a>
         <div class="title-wrap">
           <h1>合成大抽象</h1>
-          <span>MERGE</span>
+          <span>3 MIN · LV.9</span>
         </div>
       </div>
       <div class="actions">
-        <div class="diff-switch" role="group" aria-label="难度切换">
-          <button class="diff-btn active" id="btnCasual" type="button">休闲</button>
-          <button class="diff-btn hard" id="btnHard" type="button">挑战</button>
-        </div>
-        <button class="chip-btn" id="openRankBtn" type="button" title="排行榜"><span>🏆</span><span class="label-desktop">排行</span></button>
+        <button class="chip-btn" id="openRankBtn" type="button" title="全网排行榜"><span>🏆</span><span class="label-desktop">排行</span></button>
         <button class="chip-btn accent" id="openPhotosBtn" type="button" title="换照片"><span>🖼</span><span class="label-desktop">换照片</span></button>
         <button class="chip-btn icon-btn" id="soundBtn" type="button" title="开关音效" aria-label="开关音效">🔊</button>
         <button class="chip-btn icon-btn" id="restartBtn" type="button" title="重新开始" aria-label="重新开始">↻</button>
@@ -723,10 +675,11 @@
     <main class="stage-wrap">
       <aside class="side-panel">
         <div class="stat-card">
-          <div class="stat-label">
-            <span>Score</span>
-            <span class="mode-badge" id="modeBadge">休闲</span>
-          </div>
+          <div class="stat-label"><span>Time Left</span><span>3:00</span></div>
+          <div class="stat-value" id="timeVal">03:00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Score</div>
           <div class="stat-value gold" id="scoreVal">0</div>
         </div>
         <div class="stat-card">
@@ -748,25 +701,25 @@
 
       <aside class="side-panel">
         <div class="stat-card">
-          <div class="stat-label">Evolution · Lv.11 获胜</div>
+          <div class="stat-label">Evolution · 9 级进化</div>
           <div class="evo-list" id="evoList"></div>
         </div>
         <div class="stat-card" style="font-size:12px;line-height:1.7;color:var(--ink-2)">
-          <div class="stat-label" style="margin-bottom:6px">Controls</div>
-          移动鼠标 / 手指瞄准<br>
-          点击 / 松手投下球球<br>
-          挑战模式：窄框 · 更大 · 更弹
+          <div class="stat-label" style="margin-bottom:6px">Rules</div>
+          掉落范围：Lv.1 ～ Lv.4<br>
+          限时 <b>3 分钟</b>，越快合出 Lv.9 奖励分越高（每秒 +10）
         </div>
       </aside>
     </main>
 
     <div class="mobile-bar">
+      <div class="mobile-stat"><small>剩</small><b id="mTime">03:00</b></div>
       <div class="mobile-stat"><small>分</small><b id="mScore">0</b></div>
-      <div class="mobile-stat"><small>最高</small><b id="mBest">0</b></div>
-      <div class="mobile-next">下一个 <canvas id="mobileNextCanvas" width="56" height="56"></canvas></div>
+      <div class="mobile-stat"><small>高</small><b id="mBest">0</b></div>
+      <div class="mobile-next"><canvas id="mobileNextCanvas" width="56" height="56"></canvas></div>
     </div>
 
-    <div class="ribbon" id="ribbonText">休闲：宽松好上手 ｜ 挑战：窄框更刺激 ｜ 点「换照片」放朋友抽象脸</div>
+    <div class="ribbon">移动瞄准 · 点击落球 · 限时 3 分钟冲刺 <b>Lv.9 终极抽象王</b> · 通关奖励每秒 +10 分！</div>
   </div>
 
   <!-- Photo workshop modal -->
@@ -775,13 +728,13 @@
       <div class="modal-head">
         <div>
           <div class="modal-kicker">Custom Avatars</div>
-          <h2 id="photoTitle">换照片工坊</h2>
+          <h2 id="photoTitle">换照片工坊（共 9 级）</h2>
         </div>
         <button class="chip-btn icon-btn" id="closePhotosBtn" type="button" aria-label="关闭">✕</button>
       </div>
       <div class="tip-note">
-        点任意等级上传照片，会自动居中裁成圆形并保存在你当前浏览器里（不会上传到任何服务器）。<br>
-        想让<b>发链接的朋友也看到同款抽象脸</b>？把照片放进仓库的 <code>merge/photos/</code> 目录（如 <code>1.jpg</code> ～ <code>11.jpg</code>），然后改代码里的 <code>PUBLIC_PHOTOS</code> 即可。
+        点任意等级上传照片，会自动居中裁成圆形并保存在你当前浏览器里（不上传服务器）。<br>
+        想让<b>发链接的朋友也看到同款抽象脸</b>？把照片放进仓库的 <code>merge/photos/</code>（<code>1.jpg</code> ～ <code>9.jpg</code>），然后改代码里的 <code>PUBLIC_PHOTOS</code> 即可。
       </div>
       <div class="photo-grid" id="photoGrid"></div>
       <div class="modal-actions" style="justify-content:space-between">
@@ -796,34 +749,30 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rankTitle">
       <div class="modal-head">
         <div>
-          <div class="modal-kicker">Leaderboard</div>
-          <h2 id="rankTitle">排行榜</h2>
+          <div class="modal-kicker">Global Leaderboard</div>
+          <h2 id="rankTitle">全网排行榜</h2>
         </div>
         <button class="chip-btn icon-btn" id="closeRankBtn" type="button" aria-label="关闭">✕</button>
       </div>
-      <div class="rank-tabs">
-        <button class="diff-btn active" id="rankTabCasual" type="button">休闲榜</button>
-        <button class="diff-btn hard" id="rankTabHard" type="button">挑战榜</button>
-      </div>
       <div class="rank-list" id="rankList"></div>
       <div class="tip-note" id="rankTip" style="margin-top:14px;margin-bottom:0">
-        当前为<b>本地榜</b>（仅保存在你这台设备上）。后续接入免费的 <b>Cloudflare D1 数据库</b> 后，填上接口地址即可升级为<b>全网好友共享排行榜</b>。
+        正在连接云端排行榜…
       </div>
     </div>
   </div>
 
-  <!-- Win / Game over modal -->
+  <!-- Win / Lose / Timeout modal -->
   <div class="overlay" id="endOverlay" hidden>
     <div class="modal center" role="dialog" aria-modal="true">
       <div class="modal-kicker" id="endKicker">VICTORY</div>
       <h2 id="endTitle">大合成达成！</h2>
       <p id="endDesc"></p>
       <div class="name-row" id="submitScoreRow" hidden>
-        <input class="name-input" id="playerNameInput" type="text" maxlength="14" placeholder="输入昵称记入榜单">
-        <button class="btn-primary" id="saveScoreBtn" type="button" style="height:40px;padding:0 16px">记录</button>
+        <input class="name-input" id="playerNameInput" type="text" maxlength="14" placeholder="输入昵称上全网榜">
+        <button class="btn-primary" id="saveScoreBtn" type="button" style="height:40px;padding:0 16px">上榜</button>
       </div>
       <div class="modal-actions">
-        <button class="btn-secondary" id="keepPlayingBtn" type="button" hidden>继续冲高分</button>
+        <button class="btn-secondary" id="viewRankFromEndBtn" type="button">看排行榜</button>
         <button class="btn-primary" id="playAgainBtn" type="button">再来一局</button>
       </div>
     </div>
@@ -835,76 +784,49 @@
   <script>
     (() => {
       /**
-       * 公开版朋友照片配置：把图片放到 merge/photos/ 下，把对应项改成 './photos/1.jpg' 即可
+       * 公开版朋友照片配置：把图片放进 merge/photos/ 下，把对应项改成 './photos/1.jpg' 即可
        */
       const PUBLIC_PHOTOS = {
         1: null, 2: null, 3: null, 4: null, 5: null,
-        6: null, 7: null, 8: null, 9: null, 10: null, 11: null
+        6: null, 7: null, 8: null, 9: null
       };
 
-      /**
-       * 全网排行榜接口地址（留空则使用本机 localStorage 排行榜）。
-       * 以后配好 Cloudflare Pages Functions + D1 后，填入例如 '/api/leaderboard' 即可自动切换！
-       */
-      const LEADERBOARD_API = '';
+      // Cloudflare Pages Functions + D1 全网排行榜接口
+      const LEADERBOARD_API = '/api/leaderboard';
 
-      // 两个难度预设
-      const DIFFICULTIES = {
-        casual: {
-          key: 'casual',
-          label: '休闲',
-          w: 420,
-          h: 610,
-          dangerY: 108,
-          spawnY: 56,
-          radiusScale: 1.0,
-          weights: [30, 26, 20, 14, 10], // 上限 Lv.5
-          restitution: 0.28,
-          wallBounce: 0.36,
-          friction: 0.14,
-          shockwave: 1.0
-        },
-        hard: {
-          key: 'hard',
-          label: '挑战',
-          w: 356,
-          h: 585,
-          dangerY: 112,
-          spawnY: 56,
-          radiusScale: 1.07,
-          weights: [20, 22, 22, 19, 17], // 上限 Lv.5，中高阶概率更高
-          restitution: 0.34,
-          wallBounce: 0.42,
-          friction: 0.11,
-          shockwave: 1.25
-        }
-      };
-
-      // 11 个合成等级定义
-      const TIERS = [
-        { level: 1,  baseR: 17, name: '小豆子',     face: '·ᴗ·',  bg: ['#ffe3a8', '#f5b867'], score: 2 },
-        { level: 2,  baseR: 23, name: '微绷',       face: '•_•',  bg: ['#ffd1dc', '#f28ca6'], score: 4 },
-        { level: 3,  baseR: 29, name: '懵圈',       face: 'o_O',  bg: ['#c8ecff', '#6eb8ee'], score: 8 },
-        { level: 4,  baseR: 36, name: '绷不住',     face: '>ᴗ<',  bg: ['#d7f5c9', '#7ad17b'], score: 16 },
-        { level: 5,  baseR: 44, name: '汗流浃背',   face: '•̀-•́', bg: ['#ffe8b6', '#f29e4c'], score: 32 },
-        { level: 6,  baseR: 52, name: '尊嘟假嘟',   face: '°Д°',  bg: ['#e4d4ff', '#a78bfa'], score: 64 },
-        { level: 7,  baseR: 60, name: '红温警告',   face: 'ಠ_ಠ',  bg: ['#ffcab8', '#f06543'], score: 128 },
-        { level: 8,  baseR: 69, name: '神人降临',   face: 'UwU',  bg: ['#bdeef0', '#38b2ac'], score: 256 },
-        { level: 9,  baseR: 78, name: '重量级',     face: 'ಠ◡ಠ',  bg: ['#fbd38d', '#dd6b20'], score: 512 },
-        { level: 10, baseR: 88, name: '超级大抽象', face: '★▽★',  bg: ['#fbcfe8', '#db2777'], score: 1024 },
-        { level: 11, baseR: 99, name: '终极抽象王', face: '👑',   bg: ['#fff0b3', '#e8a838'], score: 2048 }
-      ];
-
+      // 场地与限时规则（单一硬核标准模式，每局 3 分钟内）
+      const W = 356;
+      const H = 585;
+      const DANGER_Y = 112;
+      const SPAWN_Y = 56;
+      const ROUND_SECONDS = 180; // 3 分钟
       const GRAVITY = 1580;
       const SUBSTEPS = 10;
-      const STORAGE_PHOTOS_KEY = 'nfalt-merge-photos-v1';
-      const STORAGE_SOUND_KEY = 'nfalt-merge-sound-v1';
-      const STORAGE_DIFF_KEY = 'nfalt-merge-diff-v1';
-      const STORAGE_NAME_KEY = 'nfalt-merge-player-name';
-      const STORAGE_BOARD_KEY = 'nfalt-merge-leaderboard-v1';
-      const getBestKey = mode => `nfalt-merge-best-v1-${mode}`;
+      const RESTITUTION = 0.32;
+      const WALL_BOUNCE = 0.40;
+      const FRICTION = 0.12;
+      const SHOCKWAVE = 1.22;
 
-      const boardShell = document.getElementById('boardShell');
+      // 9 级合成体系（掉落范围 Lv.1 ~ Lv.4）
+      const TIERS = [
+        { level: 1, r: 19,  name: '小豆子',     face: '·ᴗ·',  bg: ['#ffe3a8', '#f5b867'], score: 4 },
+        { level: 2, r: 26,  name: '微绷',       face: '•_•',  bg: ['#ffd1dc', '#f28ca6'], score: 8 },
+        { level: 3, r: 34,  name: '懵圈',       face: 'o_O',  bg: ['#c8ecff', '#6eb8ee'], score: 16 },
+        { level: 4, r: 42,  name: '绷不住',     face: '>ᴗ<',  bg: ['#d7f5c9', '#7ad17b'], score: 32 },
+        { level: 5, r: 52,  name: '汗流浃背',   face: '•̀-•́', bg: ['#ffe8b6', '#f29e4c'], score: 64 },
+        { level: 6, r: 62,  name: '尊嘟假嘟',   face: '°Д°',  bg: ['#e4d4ff', '#a78bfa'], score: 128 },
+        { level: 7, r: 74,  name: '红温警告',   face: 'ಠ_ಠ',  bg: ['#ffcab8', '#f06543'], score: 256 },
+        { level: 8, r: 88,  name: '重量级',     face: 'ಠ◡ಠ',  bg: ['#fbcfe8', '#db2777'], score: 512 },
+        { level: 9, r: 103, name: '终极抽象王', face: '👑',   bg: ['#fff0b3', '#e8a838'], score: 1200 }
+      ];
+      const SPAWN_WEIGHTS = [28, 28, 24, 20]; // Lv.1 ~ Lv.4
+
+      const STORAGE_PHOTOS_KEY = 'nfalt-merge-photos-v2';
+      const STORAGE_BEST_KEY = 'nfalt-merge-best-v2';
+      const STORAGE_SOUND_KEY = 'nfalt-merge-sound-v1';
+      const STORAGE_NAME_KEY = 'nfalt-merge-player-name';
+      const STORAGE_BOARD_KEY = 'nfalt-merge-leaderboard-v2';
+
       const gameCanvas = document.getElementById('gameCanvas');
       const ctx = gameCanvas.getContext('2d');
       const nextCanvas = document.getElementById('nextCanvas');
@@ -912,17 +834,15 @@
       const mNextCanvas = document.getElementById('mobileNextCanvas');
       const mNextCtx = mNextCanvas.getContext('2d');
 
+      const timeVal = document.getElementById('timeVal');
       const scoreVal = document.getElementById('scoreVal');
       const bestVal = document.getElementById('bestVal');
-      const modeBadge = document.getElementById('modeBadge');
+      const mTime = document.getElementById('mTime');
       const mScore = document.getElementById('mScore');
       const mBest = document.getElementById('mBest');
       const nextLabel = document.getElementById('nextLabel');
       const evoList = document.getElementById('evoList');
       const toastEl = document.getElementById('toast');
-
-      const btnCasual = document.getElementById('btnCasual');
-      const btnHard = document.getElementById('btnHard');
 
       const photoOverlay = document.getElementById('photoOverlay');
       const photoGrid = document.getElementById('photoGrid');
@@ -930,8 +850,6 @@
 
       const rankOverlay = document.getElementById('rankOverlay');
       const rankList = document.getElementById('rankList');
-      const rankTabCasual = document.getElementById('rankTabCasual');
-      const rankTabHard = document.getElementById('rankTabHard');
       const rankTip = document.getElementById('rankTip');
 
       const endOverlay = document.getElementById('endOverlay');
@@ -941,37 +859,15 @@
       const submitScoreRow = document.getElementById('submitScoreRow');
       const playerNameInput = document.getElementById('playerNameInput');
       const saveScoreBtn = document.getElementById('saveScoreBtn');
-      const keepPlayingBtn = document.getElementById('keepPlayingBtn');
 
-      let diffKey = localStorage.getItem(STORAGE_DIFF_KEY) === 'hard' ? 'hard' : 'casual';
-      let cfg = DIFFICULTIES[diffKey];
-      let W = cfg.w;
-      let H = cfg.h;
       let dpr = 1;
-
-      function getTierRadius(idx) {
-        return TIERS[idx].baseR * cfg.radiusScale;
-      }
-
-      function applyBoardSize() {
-        W = cfg.w;
-        H = cfg.h;
-        boardShell.style.aspectRatio = `${W} / ${H}`;
-        boardShell.classList.toggle('hard-mode', diffKey === 'hard');
-        btnCasual.classList.toggle('active', diffKey === 'casual');
-        btnHard.classList.toggle('active', diffKey === 'hard');
-        modeBadge.textContent = cfg.label;
-        modeBadge.classList.toggle('hard', diffKey === 'hard');
+      function resizeCanvas() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         gameCanvas.width = Math.round(W * dpr);
         gameCanvas.height = Math.round(H * dpr);
       }
-
-      window.addEventListener('resize', () => {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        gameCanvas.width = Math.round(W * dpr);
-        gameCanvas.height = Math.round(H * dpr);
-      });
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
 
       // ── 音频 ──
       let audioCtx = null;
@@ -1016,7 +912,7 @@
         const osc = ac.createOscillator();
         const g = ac.createGain();
         osc.type = 'sine';
-        const freq = Math.max(95, 290 - radius * 1.9);
+        const freq = Math.max(95, 290 - radius * 1.8);
         osc.frequency.setValueAtTime(freq, t);
         osc.frequency.exponentialRampToValueAtTime(freq * 0.72, t + 0.055);
         g.gain.setValueAtTime(vol, t);
@@ -1030,7 +926,7 @@
         const ac = ensureAudio();
         if (!ac) return;
         const t = ac.currentTime;
-        const scale = [261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3, 784, 880, 1046.5];
+        const scale = [261.6, 293.7, 329.6, 392, 440, 523.3, 659.3, 784, 1046.5];
         const boost = Math.pow(1.06, Math.min(comboCount - 1, 6));
         const base = scale[Math.min(level - 1, scale.length - 1)] * boost;
         [1, 1.5].forEach((mult, i) => {
@@ -1122,63 +1018,64 @@
         });
       }
 
-      // ── 排行榜（默认本地，填 LEADERBOARD_API 后自动走云端）──
+      // ── 全网排行榜（Cloudflare Pages + D1，未绑定时自动降级到本地榜）──
       function readLocalBoard() {
         try {
-          const data = JSON.parse(localStorage.getItem(STORAGE_BOARD_KEY) || '{}');
-          return {
-            casual: Array.isArray(data.casual) ? data.casual : [],
-            hard: Array.isArray(data.hard) ? data.hard : []
-          };
-        } catch {
-          return { casual: [], hard: [] };
-        }
+          const list = JSON.parse(localStorage.getItem(STORAGE_BOARD_KEY) || '[]');
+          return Array.isArray(list) ? list : [];
+        } catch { return []; }
       }
 
-      function saveLocalScore(mode, name, pts) {
-        const board = readLocalBoard();
+      function saveLocalScore(name, pts, won) {
+        const list = readLocalBoard();
         const now = new Date();
         const dateStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-        board[mode].push({ name: name || '匿名选手', score: pts, date: dateStr });
-        board[mode].sort((a, b) => b.score - a.score);
-        board[mode] = board[mode].slice(0, 20);
-        localStorage.setItem(STORAGE_BOARD_KEY, JSON.stringify(board));
+        list.push({ name: name || '匿名选手', score: pts, won: Boolean(won), date: dateStr });
+        list.sort((a, b) => b.score - a.score);
+        localStorage.setItem(STORAGE_BOARD_KEY, JSON.stringify(list.slice(0, 20)));
       }
 
-      async function fetchBoard(mode) {
-        if (LEADERBOARD_API) {
-          const res = await fetch(`${LEADERBOARD_API}?mode=${encodeURIComponent(mode)}`);
-          if (res.ok) return await res.json();
-        }
-        return readLocalBoard()[mode] || [];
+      async function fetchBoard() {
+        try {
+          const res = await fetch(LEADERBOARD_API, { cache: 'no-store' });
+          const data = await res.json();
+          if (res.ok && data.ok && Array.isArray(data.rows)) {
+            return { online: true, rows: data.rows };
+          }
+        } catch {}
+        return { online: false, rows: readLocalBoard() };
       }
 
-      async function submitScore(mode, name, pts) {
-        if (LEADERBOARD_API) {
-          try {
-            await fetch(LEADERBOARD_API, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ mode, name: name || '匿名选手', score: pts })
-            });
-            return;
-          } catch {}
-        }
-        saveLocalScore(mode, name, pts);
+      async function submitScore(name, pts, won) {
+        try {
+          const res = await fetch(LEADERBOARD_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, score: pts, won: Boolean(won) })
+          });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            return { online: true, rows: data.rows || [] };
+          }
+        } catch {}
+        saveLocalScore(name, pts, won);
+        return { online: false, rows: readLocalBoard() };
       }
 
-      let activeRankTab = diffKey;
       async function renderRankList() {
-        rankTabCasual.classList.toggle('active', activeRankTab === 'casual');
-        rankTabHard.classList.toggle('active', activeRankTab === 'hard');
         rankList.innerHTML = '<div style="text-align:center;padding:24px 0;color:var(--ink-3);font-size:13px">加载中...</div>';
-        const rows = await fetchBoard(activeRankTab);
+        const { online, rows } = await fetchBoard();
         rankList.innerHTML = '';
+        rankTip.classList.toggle('online', online);
+        rankTip.innerHTML = online
+          ? '已连接<b>全网实时排行榜</b>（Cloudflare D1），所有好友成绩都会同步显示。'
+          : '当前暂未连接云端数据库，先展示<b>本机排行榜</b>（在 Cloudflare Pages 绑定 D1 变量 <code>DB</code> 后自动切到全网榜）。';
+
         if (!rows.length) {
           rankList.innerHTML = '<div style="text-align:center;padding:28px 0;color:var(--ink-3);font-size:13px">还没有记录，先来打一局占个榜首！</div>';
           return;
         }
-        rows.slice(0, 10).forEach((row, idx) => {
+        rows.slice(0, 15).forEach((row, idx) => {
           const el = document.createElement('div');
           el.className = 'rank-row' + (idx === 0 ? ' top1' : idx === 1 ? ' top2' : idx === 2 ? ' top3' : '');
           const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : String(idx + 1);
@@ -1188,6 +1085,13 @@
           const nameEl = document.createElement('div');
           nameEl.className = 'rank-name';
           nameEl.textContent = row.name || '匿名选手';
+          if (row.won) {
+            const c = document.createElement('span');
+            c.className = 'crown';
+            c.textContent = '👑';
+            c.title = '已通关 Lv.9';
+            nameEl.appendChild(c);
+          }
           const dt = document.createElement('small');
           dt.textContent = row.date || '';
           nameEl.appendChild(dt);
@@ -1197,9 +1101,6 @@
           el.append(numEl, nameEl, scoreEl);
           rankList.appendChild(el);
         });
-        if (LEADERBOARD_API) {
-          rankTip.innerHTML = '已连接<b>全网排行榜</b>，所有好友的成绩都会实时同步。';
-        }
       }
 
       let toastTimer = null;
@@ -1210,7 +1111,7 @@
         toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
       }
 
-      // ── 绘制单颗球（带 Q 弹挤压形变 squash & stretch）──
+      // ── 绘制单颗球（带 Q 弹挤压形变）──
       function drawBall(targetCtx, x, y, r, tierIdx, rot = 0, scale = 1, alpha = 1, squash = 0, squashAngle = 0) {
         const tier = TIERS[tierIdx];
         if (!tier) return;
@@ -1221,7 +1122,6 @@
         targetCtx.globalAlpha = alpha;
         targetCtx.translate(x, y);
 
-        // 碰撞挤压形变
         if (Math.abs(squash) > 0.004) {
           targetCtx.rotate(squashAngle);
           targetCtx.scale(1 - squash, 1 + squash * 0.85);
@@ -1253,7 +1153,7 @@
           targetCtx.restore();
         } else {
           targetCtx.fillStyle = 'rgba(20, 22, 28, 0.85)';
-          const fs = tier.level === 11 ? radius * 0.92 : radius * 0.52;
+          const fs = tier.level === 9 ? radius * 0.88 : radius * 0.5;
           targetCtx.font = `700 ${Math.max(10, fs)}px "PingFang SC", "Segoe UI", sans-serif`;
           targetCtx.textAlign = 'center';
           targetCtx.textBaseline = 'middle';
@@ -1269,11 +1169,10 @@
         targetCtx.fillStyle = shine;
         targetCtx.fill();
 
-        targetCtx.lineWidth = tier.level === 11 ? 3 : 1.75;
-        targetCtx.strokeStyle = tier.level === 11 ? 'rgba(255, 240, 179, 0.92)' : 'rgba(255, 255, 255, 0.42)';
+        targetCtx.lineWidth = tier.level === 9 ? 3 : 1.75;
+        targetCtx.strokeStyle = tier.level === 9 ? 'rgba(255, 240, 179, 0.94)' : 'rgba(255, 255, 255, 0.42)';
         targetCtx.stroke();
 
-        // 等级小角标（反向旋转保持数字始终正立）
         if (radius >= 20) {
           targetCtx.rotate(-rot);
           const badgeR = Math.max(7, radius * 0.21);
@@ -1303,15 +1202,17 @@
       let confetti = [];
       let nextId = 1;
       let score = 0;
-      let best = 0;
-      let aimX = 210;
+      let best = Number(localStorage.getItem(STORAGE_BEST_KEY) || 0) || 0;
+      let timeLeft = ROUND_SECONDS;
+      let timerStarted = false;
+      let aimX = W / 2;
       let currentTier = 0;
       let nextTier = 0;
       let canDrop = true;
       let dropCooldown = 0;
       let dangerTimer = 0;
       let gameOver = false;
-      let wonOnce = false;
+      let didWin = false;
       let paused = false;
       let unlocked = new Set([0]);
       let lastTime = 0;
@@ -1319,23 +1220,34 @@
       let combo = 0;
       let scoreSavedThisRun = false;
 
-      function loadBest() {
-        best = Number(localStorage.getItem(getBestKey(diffKey)) || 0) || 0;
+      function formatTime(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        const mm = String(Math.floor(s / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        return `${mm}:${ss}`;
+      }
+
+      function updateTimerUI() {
+        const txt = formatTime(timeLeft);
+        const urgent = timeLeft <= 20 && !gameOver;
+        timeVal.textContent = txt;
+        mTime.textContent = txt;
+        timeVal.classList.toggle('urgent', urgent);
+        mTime.classList.toggle('urgent', urgent);
       }
 
       function randSpawnTier() {
-        const weights = cfg.weights;
-        const total = weights.reduce((a, b) => a + b, 0);
+        const total = SPAWN_WEIGHTS.reduce((a, b) => a + b, 0);
         let r = Math.random() * total;
-        for (let i = 0; i < weights.length; i++) {
-          r -= weights[i];
+        for (let i = 0; i < SPAWN_WEIGHTS.length; i++) {
+          r -= SPAWN_WEIGHTS[i];
           if (r <= 0) return i;
         }
         return 0;
       }
 
       function clampAim(x, tierIdx) {
-        const rad = getTierRadius(tierIdx);
+        const rad = TIERS[tierIdx].r;
         return Math.max(rad + 4, Math.min(W - rad - 4, x));
       }
 
@@ -1350,7 +1262,7 @@
         score += pts;
         if (score > best) {
           best = score;
-          localStorage.setItem(getBestKey(diffKey), String(best));
+          localStorage.setItem(STORAGE_BEST_KEY, String(best));
         }
         updateScoreUI();
       }
@@ -1379,7 +1291,7 @@
             dot.textContent = String(t.level);
           }
           const span = document.createElement('span');
-          span.textContent = `${t.level}.${t.name}`;
+          span.textContent = `${t.level}. ${t.name}`;
           item.append(dot, span);
           evoList.appendChild(item);
         });
@@ -1422,17 +1334,18 @@
 
       function dropBall() {
         if (gameOver || paused || !canDrop) return;
+        if (!timerStarted) timerStarted = true;
         const x = clampAim(aimX, currentTier);
         balls.push({
           id: nextId++,
           tier: currentTier,
           x,
-          y: cfg.spawnY,
-          vx: (Math.random() - 0.5) * 20,
-          vy: 70,
-          r: getTierRadius(currentTier),
+          y: SPAWN_Y,
+          vx: (Math.random() - 0.5) * 22,
+          vy: 85,
+          r: TIERS[currentTier].r,
           rot: 0,
-          vr: (Math.random() - 0.5) * 1.2,
+          vr: (Math.random() - 0.5) * 1.4,
           scale: 0.9,
           squash: -0.06,
           squashVel: 0,
@@ -1448,42 +1361,50 @@
         nextTier = randSpawnTier();
         aimX = clampAim(aimX, currentTier);
         canDrop = false;
-        dropCooldown = 0.36;
+        dropCooldown = 0.34;
         renderPreviews();
       }
 
-      function openEndModal(isWin) {
+      function openEndModal(reason) {
+        gameOver = true;
         paused = true;
         playerNameInput.value = localStorage.getItem(STORAGE_NAME_KEY) || '';
         submitScoreRow.hidden = score <= 0 || scoreSavedThisRun;
-        if (isWin) {
+
+        if (reason === 'win') {
+          didWin = true;
+          const timeBonus = Math.floor(Math.max(0, timeLeft)) * 10;
+          if (timeBonus > 0) addScore(timeBonus);
           playWinSound();
           spawnConfetti();
-          endKicker.textContent = `VICTORY · ${cfg.label}模式`;
+          endKicker.textContent = 'VICTORY · LV.9';
           endTitle.textContent = '终极抽象王诞生！';
-          endDesc.innerHTML = `你成功合成了最大的 <b>${TIERS[10].name}</b>！<br>当前得分 <b>${score}</b>（${cfg.label}最高 ${best}）`;
-          keepPlayingBtn.hidden = false;
+          endDesc.innerHTML = `用时 <b>${formatTime(ROUND_SECONDS - timeLeft)}</b> 合成了 <b>${TIERS[8].name}</b>！<br>时间奖励 +${timeBonus}，最终得分 <b>${score}</b>（最高 ${best}）`;
+        } else if (reason === 'timeout') {
+          didWin = false;
+          endKicker.textContent = 'TIME UP · 03:00';
+          endTitle.textContent = '时间到！';
+          endDesc.innerHTML = `本局 3 分钟得分 <b>${score}</b>（最高 ${best}）<br>登记昵称看看你在全网排第几！`;
         } else {
-          gameOver = true;
-          endKicker.textContent = `GAME OVER · ${cfg.label}模式`;
+          didWin = false;
+          endKicker.textContent = 'GAME OVER';
           endTitle.textContent = '堆满溢出来啦';
-          endDesc.innerHTML = `最终得分 <b>${score}</b>（${cfg.label}最高 ${best}）<br>试试「${diffKey === 'hard' ? '休闲' : '挑战'}」模式或再来一局！`;
-          keepPlayingBtn.hidden = true;
+          endDesc.innerHTML = `本局得分 <b>${score}</b>（最高 ${best}）<br>再来一局冲刺 <b>Lv.9 终极抽象王</b>！`;
         }
         endOverlay.hidden = false;
       }
 
       function resetGame() {
-        applyBoardSize();
-        loadBest();
         balls = [];
         particles = [];
         floats = [];
         confetti = [];
         score = 0;
+        timeLeft = ROUND_SECONDS;
+        timerStarted = false;
         dangerTimer = 0;
         gameOver = false;
-        wonOnce = false;
+        didWin = false;
         paused = false;
         canDrop = true;
         dropCooldown = 0;
@@ -1497,17 +1418,9 @@
         aimX = clampAim(W / 2, currentTier);
         endOverlay.hidden = true;
         updateScoreUI();
+        updateTimerUI();
         renderPreviews();
         renderEvoList();
-      }
-
-      function setDifficulty(nextKey) {
-        if (diffKey === nextKey) return;
-        diffKey = nextKey;
-        cfg = DIFFICULTIES[diffKey];
-        localStorage.setItem(STORAGE_DIFF_KEY, diffKey);
-        resetGame();
-        showToast(diffKey === 'hard' ? '已切换：挑战模式（窄框 · 更大 · 更弹）' : '已切换：休闲模式');
       }
 
       // ── 物理模拟：真实弹性 + 滚动角动量 + 挤压形变 + 合成冲击波 ──
@@ -1526,7 +1439,6 @@
         for (let step = 0; step < SUBSTEPS; step++) {
           for (const b of balls) {
             b.vy += GRAVITY * subDt;
-            // 轻微空气阻尼，保留丝滑滚动感
             const linDrag = Math.pow(0.9985, subDt * 60);
             b.vx *= linDrag;
             b.vy *= linDrag;
@@ -1535,12 +1447,11 @@
             b.rot += b.vr * subDt;
             b.vr *= Math.pow(0.985, subDt * 60);
 
-            // 墙壁
             if (b.x - b.r < 0) {
               b.x = b.r;
               const impact = -b.vx;
               if (impact > 0) {
-                b.vx = impact * (impact > 40 ? cfg.wallBounce : 0.08);
+                b.vx = impact * (impact > 40 ? WALL_BOUNCE : 0.08);
                 b.vr += (b.vy / Math.max(12, b.r) - b.vr) * 0.28;
                 if (impact > 110) triggerSquash(b, impact / 1700, 0);
                 if (impact > maxImpactSpeed) { maxImpactSpeed = impact; impactRadius = b.r; }
@@ -1549,30 +1460,27 @@
               b.x = W - b.r;
               const impact = b.vx;
               if (impact > 0) {
-                b.vx = -impact * (impact > 40 ? cfg.wallBounce : 0.08);
+                b.vx = -impact * (impact > 40 ? WALL_BOUNCE : 0.08);
                 b.vr += (-b.vy / Math.max(12, b.r) - b.vr) * 0.28;
                 if (impact > 110) triggerSquash(b, impact / 1700, 0);
                 if (impact > maxImpactSpeed) { maxImpactSpeed = impact; impactRadius = b.r; }
               }
             }
 
-            // 地板
             if (b.y + b.r > H) {
               b.y = H - b.r;
               const impact = b.vy;
               if (impact > 0) {
-                b.vy = -impact * (impact > 55 ? cfg.restitution : 0.0);
+                b.vy = -impact * (impact > 55 ? RESTITUTION : 0.0);
                 if (impact > 120) triggerSquash(b, impact / 1500, Math.PI / 2);
                 if (impact > maxImpactSpeed) { maxImpactSpeed = impact; impactRadius = b.r; }
               }
-              // 地板滚动耦合：让球顺畅滚起来再慢慢停下
               const targetVr = b.vx / Math.max(10, b.r);
               b.vr += (targetVr - b.vr) * Math.min(1, subDt * 18);
               b.vx *= Math.pow(0.965, subDt * 60);
             }
           }
 
-          // 圆-圆刚体碰撞
           const n = balls.length;
           for (let i = 0; i < n; i++) {
             const a = balls[i];
@@ -1603,7 +1511,6 @@
                 const mb = b.r * b.r;
                 const invTotal = 1 / (ma + mb);
 
-                // 柔和且稳固的位置修正
                 const push = overlap * 0.85;
                 a.x -= nx * push * (mb * invTotal);
                 a.y -= ny * push * (mb * invTotal);
@@ -1616,8 +1523,7 @@
 
                 if (velAlongNormal < 0) {
                   const impact = -velAlongNormal;
-                  // 低速不弹防止堆叠抖动，中高速保留明显 Q 弹回弹感
-                  const e = impact > 65 ? cfg.restitution : 0.04;
+                  const e = impact > 65 ? RESTITUTION : 0.04;
                   const jImpulse = -(1 + e) * velAlongNormal * (ma * mb * invTotal);
                   const ix = jImpulse * nx;
                   const iy = jImpulse * ny;
@@ -1626,11 +1532,10 @@
                   b.vx += ix / mb;
                   b.vy += iy / mb;
 
-                  // 真实切向摩擦 + 滚动角速度传递（更容易滑进缝隙）
                   const tx = -ny;
                   const ty = nx;
                   const surfRel = (rvx * tx + rvy * ty) - (a.vr * a.r + b.vr * b.r) * 0.25;
-                  const jT = -surfRel * cfg.friction * (ma * mb * invTotal);
+                  const jT = -surfRel * FRICTION * (ma * mb * invTotal);
                   a.vx -= (tx * jT) / ma;
                   a.vy -= (ty * jT) / ma;
                   b.vx += (tx * jT) / mb;
@@ -1653,11 +1558,8 @@
           }
         }
 
-        if (maxImpactSpeed > 240) {
-          playBounceSound(maxImpactSpeed, impactRadius);
-        }
+        if (maxImpactSpeed > 240) playBounceSound(maxImpactSpeed, impactRadius);
 
-        // 执行合成 + 柔和冲击波
         if (mergePairs.length) {
           const removeIds = new Set();
           let madeWinBall = false;
@@ -1668,7 +1570,7 @@
             removeIds.add(b.id);
             const nextIdx = a.tier + 1;
             const nt = TIERS[nextIdx];
-            const nr = getTierRadius(nextIdx);
+            const nr = nt.r;
             const mx = Math.max(nr + 2, Math.min(W - nr - 2, (a.x + b.x) / 2));
             const my = Math.min(H - nr - 2, (a.y + b.y) / 2);
 
@@ -1693,15 +1595,14 @@
               merging: false
             });
 
-            // 冲击波推开附近球，制造滚动和连锁感
-            const blastR = nr * 2.5;
+            const blastR = nr * 2.4;
             for (const other of balls) {
               if (other.merging || removeIds.has(other.id)) continue;
               const dx = other.x - mx;
               const dy = other.y - my;
               const d = Math.hypot(dx, dy);
               if (d > 1 && d < blastR) {
-                const force = (1 - d / blastR) * 140 * cfg.shockwave;
+                const force = (1 - d / blastR) * 140 * SHOCKWAVE;
                 other.vx += (dx / d) * force;
                 other.vy += (dy / d) * force - 26;
               }
@@ -1717,30 +1618,25 @@
               x: mx,
               y: my - nr * 0.32,
               text: combo >= 2 ? `+${gained} ×${combo}` : `+${gained}`,
-              color: combo >= 2 ? '#ffdd7a' : (nt.level >= 9 ? '#ffe394' : '#ffffff'),
+              color: combo >= 2 ? '#ffdd7a' : (nt.level >= 7 ? '#ffe394' : '#ffffff'),
               life: 0,
               maxLife: 0.78
             });
-            if (nextIdx === TIERS.length - 1 && !wonOnce) {
-              wonOnce = true;
-              madeWinBall = true;
-            }
+            if (nextIdx === TIERS.length - 1) madeWinBall = true;
           }
 
           balls = balls.filter(b => !removeIds.has(b.id));
           renderEvoList();
           if (madeWinBall) {
-            setTimeout(() => openEndModal(true), 420);
+            setTimeout(() => openEndModal('win'), 420);
+            return;
           }
         }
 
-        // 更新弹性形变弹簧 & 警戒线检测
         let overLine = false;
         for (const b of balls) {
           b.age += dt;
-          // 缩放弹簧回弹（刚合成出来有 Q 弹 pop）
           b.scale += (1 - b.scale) * Math.min(1, dt * 14);
-          // 挤压阻尼谐振子
           const k = 150;
           const damp = 12;
           b.squashVel += (-k * b.squash - damp * b.squashVel) * dt;
@@ -1749,15 +1645,12 @@
             b.squash = 0;
             b.squashVel = 0;
           }
-
-          if (b.age > 1.25 && b.y - b.r < cfg.dangerY) {
-            overLine = true;
-          }
+          if (b.age > 1.25 && b.y - b.r < DANGER_Y) overLine = true;
         }
 
         if (overLine && !gameOver) {
           dangerTimer += dt;
-          if (dangerTimer >= 2.2) openEndModal(false);
+          if (dangerTimer >= 2.2) openEndModal('overflow');
         } else {
           dangerTimer = Math.max(0, dangerTimer - dt * 1.8);
         }
@@ -1785,10 +1678,10 @@
         ctx.lineWidth = warnRatio > 0 ? 2.5 : 1.5;
         ctx.strokeStyle = warnRatio > 0
           ? `rgba(255, 107, 107, ${0.45 + pulse * 0.55})`
-          : (diffKey === 'hard' ? 'rgba(255, 130, 130, 0.34)' : 'rgba(240, 202, 117, 0.26)');
+          : 'rgba(240, 202, 117, 0.28)';
         ctx.beginPath();
-        ctx.moveTo(0, cfg.dangerY);
-        ctx.lineTo(W, cfg.dangerY);
+        ctx.moveTo(0, DANGER_Y);
+        ctx.lineTo(W, DANGER_Y);
         ctx.stroke();
         ctx.restore();
 
@@ -1797,23 +1690,22 @@
           ctx.fillStyle = '#ff8b8b';
           ctx.font = '600 12px ui-monospace, monospace';
           ctx.textAlign = 'right';
-          ctx.fillText(`⚠️ 即将溢出 ${Math.max(0, pct).toFixed(1)}s`, W - 12, cfg.dangerY - 8);
+          ctx.fillText(`⚠️ 即将溢出 ${Math.max(0, pct).toFixed(1)}s`, W - 12, DANGER_Y - 8);
         }
 
         if (!gameOver && !paused && canDrop) {
           const x = clampAim(aimX, currentTier);
-          const rad = getTierRadius(currentTier);
+          const rad = TIERS[currentTier].r;
           ctx.save();
           ctx.setLineDash([4, 6]);
           ctx.lineWidth = 1.5;
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
           ctx.beginPath();
-          ctx.moveTo(x, cfg.spawnY + rad + 4);
+          ctx.moveTo(x, SPAWN_Y + rad + 4);
           ctx.lineTo(x, H);
           ctx.stroke();
           ctx.restore();
-
-          drawBall(ctx, x, cfg.spawnY, rad, currentTier, 0, 1, 0.96);
+          drawBall(ctx, x, SPAWN_Y, rad, currentTier, 0, 1, 0.96);
         }
 
         for (const b of balls) {
@@ -1863,11 +1755,21 @@
         lastTime = now;
 
         if (!paused) {
+          if (timerStarted && !gameOver) {
+            timeLeft -= dt;
+            if (timeLeft <= 0) {
+              timeLeft = 0;
+              updateTimerUI();
+              openEndModal('timeout');
+            } else {
+              updateTimerUI();
+            }
+          }
           if (!canDrop) {
             dropCooldown -= dt;
             if (dropCooldown <= 0) canDrop = true;
           }
-          stepPhysics(dt);
+          if (!gameOver) stepPhysics(dt);
         }
 
         particles = particles.filter(p => {
@@ -2005,9 +1907,6 @@
         }
       }
 
-      btnCasual.onclick = () => setDifficulty('casual');
-      btnHard.onclick = () => setDifficulty('hard');
-
       document.getElementById('openPhotosBtn').onclick = () => openModal(photoOverlay, renderPhotoGrid);
       document.getElementById('closePhotosBtn').onclick = () => closeModal(photoOverlay);
       document.getElementById('donePhotosBtn').onclick = () => closeModal(photoOverlay);
@@ -2021,21 +1920,22 @@
         showToast('已全部恢复默认表情');
       };
 
-      document.getElementById('openRankBtn').onclick = () => openModal(rankOverlay, () => {
-        activeRankTab = diffKey;
-        renderRankList();
-      });
+      document.getElementById('openRankBtn').onclick = () => openModal(rankOverlay, renderRankList);
       document.getElementById('closeRankBtn').onclick = () => closeModal(rankOverlay);
-      rankTabCasual.onclick = () => { activeRankTab = 'casual'; renderRankList(); };
-      rankTabHard.onclick = () => { activeRankTab = 'hard'; renderRankList(); };
+      document.getElementById('viewRankFromEndBtn').onclick = () => {
+        endOverlay.hidden = true;
+        openModal(rankOverlay, renderRankList);
+      };
 
       saveScoreBtn.onclick = async () => {
         const name = (playerNameInput.value || '').trim().slice(0, 14) || '匿名选手';
         localStorage.setItem(STORAGE_NAME_KEY, name);
-        await submitScore(diffKey, name, score);
+        saveScoreBtn.disabled = true;
+        const { online } = await submitScore(name, score, didWin);
+        saveScoreBtn.disabled = false;
         scoreSavedThisRun = true;
         submitScoreRow.hidden = true;
-        showToast(`已记录：${name} · ${score} 分`);
+        showToast(online ? `已登上全网榜：${name} · ${score} 分` : `已记录到本机榜：${name} · ${score} 分`);
       };
 
       soundBtn.onclick = () => {
@@ -2047,10 +1947,6 @@
 
       document.getElementById('restartBtn').onclick = resetGame;
       document.getElementById('playAgainBtn').onclick = resetGame;
-      keepPlayingBtn.onclick = () => {
-        endOverlay.hidden = true;
-        paused = false;
-      };
 
       refreshAllImages();
       resetGame();
