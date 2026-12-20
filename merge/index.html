@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>合成大抽象 · nfalt.top</title>
+  <title>合成球 · nfalt.top</title>
   <meta name="theme-color" content="#0d1016">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <style>
@@ -522,56 +522,6 @@
       color: var(--accent);
     }
 
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
-      gap: 10px;
-    }
-
-    .photo-slot {
-      border: 1px solid var(--line);
-      background: var(--card);
-      border-radius: 14px;
-      padding: 12px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      text-align: center;
-    }
-
-    .slot-preview {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.28);
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      background-size: cover;
-      background-position: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .slot-meta { font-size: 12px; line-height: 1.3; }
-    .slot-meta b { display: block; color: var(--ink); font-weight: 600; }
-    .slot-meta small { font-family: var(--mono); color: var(--ink-3); font-size: 10.5px; }
-
-    .slot-btns { display: flex; gap: 5px; width: 100%; }
-    .slot-btns button {
-      flex: 1;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.05);
-      font-size: 11.5px;
-      color: var(--ink-2);
-    }
-    .slot-btns button:hover { background: rgba(255, 255, 255, 0.12); color: var(--ink); }
-    .slot-btns button.del { color: #ff9c9c; }
-
-    /* Leaderboard */
     .rank-list {
       display: flex;
       flex-direction: column;
@@ -660,13 +610,12 @@
       <div class="brand-group">
         <a class="back-link" href="../" aria-label="返回 nfalt.top 主页">← 主页</a>
         <div class="title-wrap">
-          <h1>合成大抽象</h1>
+          <h1>合成球</h1>
           <span>3 MIN · LV.9</span>
         </div>
       </div>
       <div class="actions">
-        <button class="chip-btn" id="openRankBtn" type="button" title="全网排行榜"><span>🏆</span><span class="label-desktop">排行</span></button>
-        <button class="chip-btn accent" id="openPhotosBtn" type="button" title="换照片"><span>🖼</span><span class="label-desktop">换照片</span></button>
+        <button class="chip-btn" id="openRankBtn" type="button" title="排行榜"><span>🏆</span><span class="label-desktop">排行</span></button>
         <button class="chip-btn icon-btn" id="soundBtn" type="button" title="开关音效" aria-label="开关音效">🔊</button>
         <button class="chip-btn icon-btn" id="restartBtn" type="button" title="重新开始" aria-label="重新开始">↻</button>
       </div>
@@ -696,7 +645,7 @@
       </aside>
 
       <div class="board-shell" id="boardShell">
-        <canvas id="gameCanvas" aria-label="合成大抽象游戏区域"></canvas>
+        <canvas id="gameCanvas" aria-label="合成球游戏区域"></canvas>
       </div>
 
       <aside class="side-panel">
@@ -722,42 +671,18 @@
     <div class="ribbon">移动瞄准 · 点击落球 · 限时 3 分钟冲刺 <b>Lv.9 终极抽象王</b> · 通关奖励每秒 +10 分！</div>
   </div>
 
-  <!-- Photo workshop modal -->
-  <div class="overlay" id="photoOverlay" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="photoTitle">
-      <div class="modal-head">
-        <div>
-          <div class="modal-kicker">Custom Avatars</div>
-          <h2 id="photoTitle">换照片工坊（共 9 级）</h2>
-        </div>
-        <button class="chip-btn icon-btn" id="closePhotosBtn" type="button" aria-label="关闭">✕</button>
-      </div>
-      <div class="tip-note">
-        点任意等级上传照片，会自动居中裁成圆形并保存在你当前浏览器里（不上传服务器）。<br>
-        想让<b>发链接的朋友也看到同款抽象脸</b>？把照片放进仓库的 <code>merge/photos/</code>（<code>1.jpg</code> ～ <code>9.jpg</code>），然后改代码里的 <code>PUBLIC_PHOTOS</code> 即可。
-      </div>
-      <div class="photo-grid" id="photoGrid"></div>
-      <div class="modal-actions" style="justify-content:space-between">
-        <button class="btn-secondary" id="clearPhotosBtn" type="button">全部恢复默认</button>
-        <button class="btn-primary" id="donePhotosBtn" type="button">完成开玩</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Leaderboard modal -->
   <div class="overlay" id="rankOverlay" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rankTitle">
       <div class="modal-head">
         <div>
-          <div class="modal-kicker">Global Leaderboard</div>
-          <h2 id="rankTitle">全网排行榜</h2>
+          <div class="modal-kicker">Leaderboard</div>
+          <h2 id="rankTitle">排行榜</h2>
         </div>
         <button class="chip-btn icon-btn" id="closeRankBtn" type="button" aria-label="关闭">✕</button>
       </div>
       <div class="rank-list" id="rankList"></div>
-      <div class="tip-note" id="rankTip" style="margin-top:14px;margin-bottom:0">
-        正在连接云端排行榜…
-      </div>
+      <div class="tip-note" id="rankTip" style="margin-top:14px;margin-bottom:0" hidden></div>
     </div>
   </div>
 
@@ -779,16 +704,22 @@
   </div>
 
   <div class="toast" id="toast"></div>
-  <input type="file" id="hiddenFileInput" accept="image/*" hidden>
 
   <script>
     (() => {
       /**
-       * 公开版朋友照片配置：把图片放进 merge/photos/ 下，把对应项改成 './photos/1.jpg' 即可
+       * 公开版朋友照片配置：对应 merge/photos/1.jpg ~ 9.jpg
        */
       const PUBLIC_PHOTOS = {
-        1: null, 2: null, 3: null, 4: null, 5: null,
-        6: null, 7: null, 8: null, 9: null
+        1: './photos/1.jpg',
+        2: './photos/2.jpg',
+        3: './photos/3.jpg',
+        4: './photos/4.jpg',
+        5: './photos/5.jpg',
+        6: './photos/6.jpg',
+        7: './photos/7.jpg',
+        8: './photos/8.jpg',
+        9: './photos/9.jpg'
       };
 
       // Cloudflare Pages Functions + D1 全网排行榜接口
@@ -821,7 +752,6 @@
       ];
       const SPAWN_WEIGHTS = [28, 28, 24, 20]; // Lv.1 ~ Lv.4
 
-      const STORAGE_PHOTOS_KEY = 'nfalt-merge-photos-v2';
       const STORAGE_BEST_KEY = 'nfalt-merge-best-v2';
       const STORAGE_SOUND_KEY = 'nfalt-merge-sound-v1';
       const STORAGE_NAME_KEY = 'nfalt-merge-player-name';
@@ -843,10 +773,6 @@
       const nextLabel = document.getElementById('nextLabel');
       const evoList = document.getElementById('evoList');
       const toastEl = document.getElementById('toast');
-
-      const photoOverlay = document.getElementById('photoOverlay');
-      const photoGrid = document.getElementById('photoGrid');
-      const hiddenFileInput = document.getElementById('hiddenFileInput');
 
       const rankOverlay = document.getElementById('rankOverlay');
       const rankList = document.getElementById('rankList');
@@ -960,15 +886,11 @@
         });
       }
 
-      // ── 照片存储 ──
-      let customPhotos = {};
-      try {
-        customPhotos = JSON.parse(localStorage.getItem(STORAGE_PHOTOS_KEY) || '{}') || {};
-      } catch { customPhotos = {}; }
+      // ── 照片加载 ──
       const imageCache = new Map();
 
       function getPhotoSrc(level) {
-        return customPhotos[level] || PUBLIC_PHOTOS[level] || null;
+        return PUBLIC_PHOTOS[level] || null;
       }
 
       function loadImageForLevel(level) {
@@ -980,7 +902,6 @@
         const existing = imageCache.get(level);
         if (existing && existing.src === src) return existing;
         const entry = { src, img: new Image(), ready: false };
-        entry.img.crossOrigin = 'anonymous';
         entry.img.onload = () => {
           entry.ready = true;
           renderPreviews();
@@ -994,28 +915,6 @@
 
       function refreshAllImages() {
         for (const t of TIERS) loadImageForLevel(t.level);
-      }
-
-      function cropToSquareDataURL(file, size = 256) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onerror = () => reject(new Error('读取失败'));
-          reader.onload = () => {
-            const img = new Image();
-            img.onerror = () => reject(new Error('图片格式不支持'));
-            img.onload = () => {
-              const canvas = document.createElement('canvas');
-              canvas.width = size;
-              canvas.height = size;
-              const c = canvas.getContext('2d');
-              const s = Math.min(img.width, img.height);
-              c.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
-              resolve(canvas.toDataURL('image/jpeg', 0.82));
-            };
-            img.src = reader.result;
-          };
-          reader.readAsDataURL(file);
-        });
       }
 
       // ── 全网排行榜（Cloudflare Pages + D1，未绑定时自动降级到本地榜）──
@@ -1066,10 +965,13 @@
         rankList.innerHTML = '<div style="text-align:center;padding:24px 0;color:var(--ink-3);font-size:13px">加载中...</div>';
         const { online, rows } = await fetchBoard();
         rankList.innerHTML = '';
-        rankTip.classList.toggle('online', online);
-        rankTip.innerHTML = online
-          ? '已连接<b>全网实时排行榜</b>（Cloudflare D1），所有好友成绩都会同步显示。'
-          : '当前暂未连接云端数据库，先展示<b>本机排行榜</b>（在 Cloudflare Pages 绑定 D1 变量 <code>DB</code> 后自动切到全网榜）。';
+        if (online) {
+          rankTip.hidden = true;
+        } else {
+          rankTip.hidden = false;
+          rankTip.classList.remove('online');
+          rankTip.innerHTML = '当前暂未连接云端数据库，暂显示本机记录。';
+        }
 
         if (!rows.length) {
           rankList.innerHTML = '<div style="text-align:center;padding:28px 0;color:var(--ink-3);font-size:13px">还没有记录，先来打一局占个榜首！</div>';
@@ -1823,78 +1725,6 @@
       });
       gameCanvas.addEventListener('pointercancel', () => { isPointerDown = false; });
 
-      // ── 换照片工坊 ──
-      let uploadLevel = null;
-      function renderPhotoGrid() {
-        photoGrid.innerHTML = '';
-        for (const t of TIERS) {
-          const slot = document.createElement('div');
-          slot.className = 'photo-slot';
-          const prev = document.createElement('div');
-          prev.className = 'slot-preview';
-          const src = getPhotoSrc(t.level);
-          if (src) {
-            prev.style.backgroundImage = `url("${src}")`;
-          } else {
-            prev.style.background = `linear-gradient(135deg, ${t.bg[0]}, ${t.bg[1]})`;
-            prev.style.color = '#181c24';
-            prev.textContent = t.face;
-          }
-          const meta = document.createElement('div');
-          meta.className = 'slot-meta';
-          meta.innerHTML = `<b>${t.name}</b><small>Lv.${t.level} · +${t.score}</small>`;
-          const btns = document.createElement('div');
-          btns.className = 'slot-btns';
-          const upBtn = document.createElement('button');
-          upBtn.type = 'button';
-          upBtn.textContent = src ? '更换' : '上传';
-          upBtn.onclick = () => {
-            uploadLevel = t.level;
-            hiddenFileInput.value = '';
-            hiddenFileInput.click();
-          };
-          btns.appendChild(upBtn);
-          if (customPhotos[t.level]) {
-            const delBtn = document.createElement('button');
-            delBtn.type = 'button';
-            delBtn.className = 'del';
-            delBtn.textContent = '还原';
-            delBtn.onclick = () => {
-              delete customPhotos[t.level];
-              localStorage.setItem(STORAGE_PHOTOS_KEY, JSON.stringify(customPhotos));
-              loadImageForLevel(t.level);
-              renderPhotoGrid();
-              renderPreviews();
-              renderEvoList();
-            };
-            btns.appendChild(delBtn);
-          }
-          slot.append(prev, meta, btns);
-          photoGrid.appendChild(slot);
-        }
-      }
-
-      hiddenFileInput.addEventListener('change', async e => {
-        const file = e.target.files?.[0];
-        if (!file || !uploadLevel) return;
-        try {
-          const dataUrl = await cropToSquareDataURL(file, 256);
-          customPhotos[uploadLevel] = dataUrl;
-          try {
-            localStorage.setItem(STORAGE_PHOTOS_KEY, JSON.stringify(customPhotos));
-          } catch {
-            showToast('本地存储满了，建议少传几张或清理一下');
-          }
-          loadImageForLevel(uploadLevel);
-          renderPhotoGrid();
-          renderPreviews();
-          renderEvoList();
-          showToast(`Lv.${uploadLevel} 照片已换上`);
-        } catch (err) {
-          showToast(err.message || '图片处理失败');
-        }
-      });
-
       function openModal(el, onOpen) {
         paused = true;
         onOpen?.();
@@ -1902,23 +1732,10 @@
       }
       function closeModal(el) {
         el.hidden = true;
-        if (!gameOver && endOverlay.hidden && photoOverlay.hidden && rankOverlay.hidden) {
+        if (!gameOver && endOverlay.hidden && rankOverlay.hidden) {
           paused = false;
         }
       }
-
-      document.getElementById('openPhotosBtn').onclick = () => openModal(photoOverlay, renderPhotoGrid);
-      document.getElementById('closePhotosBtn').onclick = () => closeModal(photoOverlay);
-      document.getElementById('donePhotosBtn').onclick = () => closeModal(photoOverlay);
-      document.getElementById('clearPhotosBtn').onclick = () => {
-        customPhotos = {};
-        localStorage.removeItem(STORAGE_PHOTOS_KEY);
-        refreshAllImages();
-        renderPhotoGrid();
-        renderPreviews();
-        renderEvoList();
-        showToast('已全部恢复默认表情');
-      };
 
       document.getElementById('openRankBtn').onclick = () => openModal(rankOverlay, renderRankList);
       document.getElementById('closeRankBtn').onclick = () => closeModal(rankOverlay);
